@@ -239,6 +239,11 @@ function sendChat(e){e.preventDefault();nick=($('nick').value.trim()||'NetSurfer
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')addressGo()});
 document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft')back();if(e.altKey&&e.key==='ArrowRight')forward();if(e.ctrlKey&&e.key==='d'){e.preventDefault();addBook()}if(e.ctrlKey&&e.key==='u'){e.preventDefault();viewSource()}if(e.ctrlKey&&e.key==='l'){e.preventDefault();$('url').focus();$('url').select()}if(e.key==='Escape'){stop();closeMenu()}});
 let hits=Number(ls('w96hits',1995))+1;lsSet('w96hits',hits);
+function setHits(n){hits=n;const h=$('hits');if(h)h.textContent=String(n).padStart(6,'0')}
+// Real visitor counter (shared by everyone). Counts once per browser session; falls back to the local count if offline or blocked.
+(function(){const base='https://api.counterapi.dev/v1/justincheriyantiju-glitch-web1996/visits';let seen=false;try{seen=sessionStorage.getItem('w96seen')}catch(e){}
+const c=window.AbortController?new AbortController():null;if(c)setTimeout(()=>c.abort(),6000);
+fetch(base+(seen?'':'/up'),c?{signal:c.signal}:{}).then(r=>r.json()).then(d=>{if(d&&typeof d.count==='number'){setHits(d.count);try{sessionStorage.setItem('w96seen','1')}catch(e){}}}).catch(()=>{})})();
 buildMenu();tally=Object.assign({Size:0,Capability:0,Simplicity:0,Character:0},tally);
 const _r=render;render=function(id){_r(id);if(id==='cars')showVotes()};
 loadPage('home');dial();
