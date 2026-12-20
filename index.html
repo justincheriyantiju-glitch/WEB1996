@@ -2,251 +2,178 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="WEB1996 - a self-contained trip to the 1996 World Wide Web. A fictional Netscape Navigator 3.0 and a tiny made-up internet.">
-<title>Netscape - [WEB1996 Home]</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WEB1996 — a tiny, self-contained trip to the early World Wide Web. Browse a fictional 1996 internet.">
+<meta name="theme-color" content="#000080">
+<title>Netscape - WEB1996</title>
 <style>
-html{background:#008080}
-body{margin:0;background:#008080;color:#000;font:16px "Times New Roman",Times,serif}
-button,input,select,textarea{font:13px Arial,Helvetica,sans-serif}
-.browser{width:min(100%,1050px);margin:0 auto;background:#c0c0c0;border:2px outset #fff;min-height:100vh;display:flex;flex-direction:column;position:relative}
-.caption{background:#000080;color:#fff;font:bold 12px Arial;padding:4px 6px;display:flex;justify-content:space-between}
-.caption b{letter-spacing:3px}
-.menubar{padding:2px 4px;font:13px Arial;border-bottom:1px solid #808080;position:relative;user-select:none}
-.menubar>span{display:inline-block;padding:3px 9px;cursor:default}
-.menubar>span.on,.menubar>span:hover{background:#000080;color:#fff}
-.dd{position:absolute;top:24px;background:#c0c0c0;border:2px outset #fff;min-width:190px;z-index:50;box-shadow:3px 3px #000;padding:2px}
-.dd div{padding:3px 18px;font:13px Arial;cursor:default;white-space:nowrap}
-.dd div:hover{background:#000080;color:#fff}.dd hr{margin:3px 0;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}
-.navbar{display:flex;gap:2px;align-items:stretch;padding:4px;border-top:1px solid #fff;border-bottom:1px solid #808080;flex-wrap:wrap}
-.navbtn{min-width:54px;height:42px;background:#c0c0c0;border:2px outset #fff;font:11px Arial;color:#000;padding:2px 4px;cursor:pointer}
-.navbtn:active{border-style:inset}.navbtn:disabled{color:#808080;cursor:default}
-.navbtn i{display:block;font:bold 15px Arial;font-style:normal;color:#000080;line-height:19px}
-.navbtn:disabled i{color:#808080}
-.sp{flex:1}
-.throb{width:42px;height:42px;border:2px inset #fff;background:#000080;color:#fff;font:bold 26px Arial;display:grid;place-items:center;margin-left:3px}
-.throb.go{animation:thr .5s steps(4) infinite}
-@keyframes thr{0%{background:#000080}25%{background:#0000ff;color:#ff0}50%{background:#008080}75%{background:#800000;color:#0f0}}
-.location{display:flex;gap:5px;align-items:center;padding:4px 6px;border-bottom:2px groove #fff;font:12px Arial}
-.location input{height:22px;flex:1;min-width:0;border:2px inset #fff;background:#fff;padding:1px 4px}
-.qlinks{display:flex;gap:4px;padding:3px 6px;border-bottom:2px groove #fff;font:12px Arial;flex-wrap:wrap}
-.qlinks button{border:2px outset #fff;background:#c0c0c0;padding:1px 8px;font:12px Arial;cursor:pointer}
-.main{background:#c0c0c0;padding:3px;flex:1;display:flex}
-.pageframe{background:#c0c0c0;border:2px inset #808080;flex:1;padding:10px 14px;overflow-wrap:anywhere;min-height:480px;
-background-image:radial-gradient(#b4b4b4 1px,transparent 1px);background-size:6px 6px}
-.statusbar{background:#c0c0c0;border-top:2px groove #fff;padding:2px 5px;font:11px Arial;display:flex;gap:8px;align-items:center}
-#status{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.prog{width:140px;height:12px;border:1px inset #808080;background:#fff}.prog div{height:100%;width:0;background:#000080}
-a{color:#00e;text-decoration:underline;cursor:pointer}a:visited{color:#551a8b}a:active{color:red}
-h1{font-size:30px;margin:8px 0;color:#000080}h2{font-size:22px;color:#800000;margin:16px 0 6px}h3{font-size:18px;margin:10px 0 4px}
-hr{border:0;border-top:2px groove #aaa;margin:14px 0}
-.tiny{font-size:12px}.center{text-align:center}
-.marquee{background:#000080;color:#ff0;font:bold 14px Arial;padding:4px;overflow:hidden;white-space:nowrap}
-.marquee span{display:inline-block;padding-left:100%;animation:sc 18s linear infinite}@keyframes sc{to{transform:translateX(-100%)}}
-.logo{font:bold 44px Arial;color:#00a;letter-spacing:-3px;text-shadow:2px 2px #888}.logo em{color:#f00;font-style:normal}
-.counter{display:inline-block;background:#000;color:#0f0;font:bold 18px "Courier New";padding:2px 6px;border:2px inset #777;letter-spacing:3px}
-.blink{animation:bl 1s steps(2,start) infinite}@keyframes bl{to{visibility:hidden}}
-table{border-collapse:separate;border-spacing:2px}td,th{padding:5px}
-.dir{width:100%;border:2px ridge #aaa;background:#eee}.dir td{border-bottom:1px dotted #999;vertical-align:top}.dir th{background:#000080;color:#fff;text-align:left}
-.tile{background:#ddd}.box{border:2px groove #aaa;padding:8px;margin:8px 0;background:#f4f4f4}
-.btn{background:#c0c0c0;border:2px outset #fff;padding:2px 10px;cursor:pointer}.btn:active{border-style:inset}
-.chat{height:230px;overflow:auto;background:#000;color:#0f0;border:3px inset #aaa;padding:6px;font:13px "Courier New"}.chat p{margin:0 0 4px}
-.badge{display:inline-block;border:2px outset #ddd;background:#000080;color:#fff;font:bold 11px Arial;padding:4px;margin:2px}
-.uc{display:inline-block;background:repeating-linear-gradient(45deg,#ff0 0 10px,#000 10px 20px);padding:4px}.uc b{background:#ff0;padding:1px 6px;font:bold 13px Arial}
-.webring{border:3px ridge #aaa;background:#eee;padding:8px;text-align:center;margin:14px auto;max-width:430px;font:12px Arial}
-.footer{text-align:center;font-size:12px;margin-top:18px}
-.pop{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:99}
-.pb{background:#c0c0c0;border:3px outset #fff;width:min(370px,92vw);padding:3px;box-shadow:4px 4px #000}
-.ph{background:#000080;color:#fff;font:bold 12px Arial;padding:4px}.pbody{padding:12px;font:13px Arial}
-.pbody button{display:block;margin:12px auto 2px;min-width:70px}
-pre.src{background:#fff;font:12px "Courier New";white-space:pre-wrap;border:2px inset #aaa;padding:6px}
-*{-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-.browser{min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-button,a,.menubar>span,.dd div{touch-action:manipulation}
-.main,.pageframe{min-width:0}
-input,textarea{max-width:100%;box-sizing:border-box}
-img,table{max-width:100%}
-.cols{width:100%}.side{width:27%}
-@media(max-width:700px){
-.navbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.navbtn{flex:0 0 auto;min-width:50px;height:44px}.navbtn i{font-size:13px}
-.sp,.throb{display:none}
-.menubar>span{padding:7px 9px}.dd div{padding:10px 18px}
-.qlinks{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;align-items:center}.qlinks button{flex:0 0 auto;padding:5px 11px}
-input,textarea,select{font-size:16px}
-.location input{height:32px}.location button{height:32px;padding:2px 14px}
-.cols,.cols tbody,.cols tr,.cols td{display:block;width:auto}
-.main{padding:2px}.pageframe{padding:8px;min-height:60vh}
-.logo{font-size:34px}h1{font-size:24px}h2{font-size:19px}
-.prog{width:60px}#net{display:none}.chat{height:200px}.dir{font-size:14px}.webring{max-width:100%}
-.counter{font-size:15px}
-}
-@media(max-width:380px){.navbtn{min-width:44px;font-size:10px}}
-@media(min-width:1100px){body{font-size:17px}}
-@media print{.menubar,.navbar,.location,.qlinks,.statusbar,.caption{display:none}}
+/* Deliberately period-inspired: 1994–1997 web, not a modern app wearing a retro costume. */
+html{background:#777}
+body{margin:0;background:#777;color:#000;font:16px "Times New Roman",Times,serif}
+button,input,select,textarea{font:13px Arial,sans-serif}
+.browser{width:min(100%,1050px);margin:0 auto;background:#c6c6c6;border:2px outset #eee;min-height:100vh;display:flex;flex-direction:column}
+.topline{height:5px;background:linear-gradient(#fff,#777)}
+.caption{height:24px;background:#000080;color:white;font:bold 12px Arial;padding:5px 7px;display:flex;justify-content:space-between;align-items:center}
+.caption-buttons{letter-spacing:4px;color:#ddd}
+.menubar{height:25px;padding:4px 8px;background:#c6c6c6;border-bottom:1px solid #777;font:13px Arial}
+.menubar span{margin-right:18px;cursor:pointer}.menubar span:hover{text-decoration:underline;color:#000080}
+.navbar{display:flex;gap:3px;align-items:center;padding:5px 6px;border-top:1px solid white;border-bottom:1px solid #777;background:#c6c6c6;flex-wrap:wrap}
+.navbtn{height:43px;min-width:52px;background:#c6c6c6;border:2px outset #eee;padding:2px 5px;font:11px Arial;color:#111}
+.navbtn:active{border-style:inset}
+.navbtn .symbol{font-size:19px;display:block;line-height:21px}
+.location{display:flex;gap:5px;align-items:center;padding:5px 8px;background:#c6c6c6;border-bottom:2px groove #eee;font:12px Arial}
+.location input{height:22px;flex:1;min-width:0;border:2px inset #eee;background:white;padding:2px 5px}
+.location button{height:24px}
+.main{background:#808080;padding:8px;flex:1}
+.pageframe{background:#fff;border:2px inset #777;min-height:500px;padding:12px;overflow-wrap:anywhere}
+.statusbar{height:20px;background:#c6c6c6;border-top:2px groove white;padding:3px 7px;font:11px Arial;display:flex;justify-content:space-between}
+a{color:#0000ee;text-decoration:underline;cursor:pointer}a:visited{color:#551a8b}
+a:active{color:red}
+h1{font-size:30px;margin:8px 0;color:#000080}
+h2{font-size:22px;color:#800000;margin:18px 0 7px}
+h3{font-size:18px;margin:12px 0 5px}
+hr{border:0;border-top:2px groove #aaa;margin:15px 0}
+.center{text-align:center}
+.tiny{font-size:12px}
+.red{color:#f00}.green{color:#008000}.purple{color:#800080}
+.marquee{background:#000080;color:#ff0;font:bold 14px Arial;padding:5px;overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 19s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.logo{font:bold 42px Arial;color:#0000aa;letter-spacing:-3px;text-shadow:2px 2px #aaa}
+.logo em{color:#f00;font-style:normal}
+.webring{border:3px ridge #aaa;background:#eee;padding:8px;text-align:center;margin:15px auto;max-width:440px;font:12px Arial}
+.webring b{font-size:15px;color:#800080}
+.counter{display:inline-block;background:#050505;color:#00ff00;font:bold 18px "Courier New";padding:3px 7px;border:2px inset #777;letter-spacing:3px}
+.blink{animation:blink .9s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+table{border-collapse:separate;border-spacing:2px}
+td,th{padding:5px}
+.directory{width:100%;border:2px ridge #aaa;background:#eee}
+.directory td{border-bottom:1px dotted #999;vertical-align:top}
+.directory th{background:#000080;color:#fff;text-align:left}
+.tile{background:#ddd}
+.sitebox{border:2px groove #aaa;padding:8px;margin:9px 0;background:#f7f7f7}
+.oldbutton{background:#ddd;border:2px outset white;padding:3px 9px}
+.oldbutton:active{border-style:inset}
+.formline{margin:7px 0}
+.formline input,.formline textarea{max-width:100%;border:2px inset #aaa}
+.chat{height:240px;overflow:auto;background:#000;color:#0f0;border:3px inset #aaa;padding:8px;font:13px "Courier New"}
+.chat p{margin:0 0 6px}
+.footer{text-align:center;font-size:12px;margin-top:20px}
+.badge{display:inline-block;border:2px outset #ddd;background:#000080;color:#fff;font:bold 11px Arial;padding:5px;margin:3px}
+.popup{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:99}
+.popbox{background:#c6c6c6;border:3px outset white;width:min(350px,90vw);padding:3px;box-shadow:4px 4px #222}
+.pophead{background:#000080;color:white;font:bold 12px Arial;padding:5px}
+.popbody{padding:12px;font:13px Arial}
+.popbody button{display:block;margin:12px auto 2px}
+@media(max-width:600px){.pageframe{padding:7px}.navbar{gap:2px}.navbtn{min-width:43px;height:39px}.navbtn .symbol{font-size:16px}.location{font-size:11px}.main{padding:4px}}
 </style>
 </head>
 <body>
 <div class="browser">
-<div class="caption"><span id="cap">Netscape - [WEB1996 Home]</span><b>_ &#9633; X</b></div>
-<div class="menubar" id="menubar"></div>
+<div class="topline"></div>
+<div class="caption"><span>[WWW] Netscape Navigator — WEB1996</span><span class="caption-buttons">_ □ ×</span></div>
+<div class="menubar"><span onclick="go('home')">File</span><span onclick="popup('Edit','There is nothing to edit here, netizen.')">Edit</span><span onclick="loadPage(current)">View</span><span onclick="go('home')">Go</span><span onclick="showBookmarks()">Bookmarks</span><span onclick="popup('Options','Netscape Navigator 3.0 — WEB1996 edition.')">Options</span><span onclick="go('directory')">Directory</span><span onclick="go('help')">Help</span></div>
 <div class="navbar">
-<button class="navbtn" id="bBack" onclick="back()"><i>&lt;&lt;</i>Back</button>
-<button class="navbtn" id="bFwd" onclick="forward()"><i>&gt;&gt;</i>Forward</button>
-<button class="navbtn" onclick="go('home')"><i>HOME</i>Home</button>
-<button class="navbtn" onclick="reload()"><i>@</i>Reload</button>
-<button class="navbtn" onclick="go('search')"><i>?</i>Search</button>
-<button class="navbtn" onclick="go('whatsnew')"><i>NEW</i>What's New</button>
-<button class="navbtn" onclick="go('directory')"><i>DIR</i>Directory</button>
-<button class="navbtn" onclick="window.print()"><i>PRT</i>Print</button>
-<button class="navbtn" onclick="stop()"><i>STOP</i>Stop</button>
-<span class="sp"></span><div class="throb" id="throb">N</div>
+<button class="navbtn" onclick="back()"><span class="symbol">◀</span>Back</button>
+<button class="navbtn" onclick="forward()"><span class="symbol">▶</span>Forward</button>
+<button class="navbtn" onclick="loadPage(current)"><span class="symbol">↻</span>Reload</button>
+<button class="navbtn" onclick="go('home')"><span class="symbol">Home</span>Home</button>
+<button class="navbtn" onclick="connect()"><span class="symbol">☎</span>Net Search</button>
+<button class="navbtn" onclick="showBookmarks()"><span class="symbol">*</span>What's New</button>
+<button class="navbtn" onclick="go('directory')"><span class="symbol">[DIR]</span>Directory</button>
 </div>
-<div class="location"><b>Location:</b><input id="url" spellcheck="false" autocomplete="off"><button class="btn" onclick="addressGo()">Go</button></div>
-<div class="qlinks"><b>What's Cool?</b><button onclick="go('games')">Games</button><button onclick="go('cars')">Cars</button><button onclick="go('space')">Space</button><button onclick="go('news')">News</button><button onclick="go('chat')">Chat</button><button onclick="go('help')">Handbook</button></div>
+<div class="location"><b>Location:</b><input id="url" value="http://www.web1996.net/"><button class="oldbutton" onclick="addressGo()">Open</button></div>
 <div class="main"><div class="pageframe" id="page"></div></div>
-<div class="statusbar"><span id="status">Welcome to Netscape</span><div class="prog"><div id="bar"></div></div><span id="net">Offline</span></div>
+<div class="statusbar"><span id="status">Document: Done</span><span id="netstatus">Not connected</span></div>
 </div>
 <script>
-const $=x=>document.getElementById(x);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function ls(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-let cur='home',hist=[],fut=[],online=false,timer=null,srcOf=null;
-let guestbook=ls('w96guest',[]);if(!Array.isArray(guestbook))guestbook=[];
-let books=ls('w96books',['home','directory','search']);if(!Array.isArray(books))books=['home'];
-let nick='NetSurfer';
-const chatlog=[['SysOp','Welcome to #web1996. Please keep it friendly.'],['pixelkid','anyone got the new shareware game?'],['star_gazer','the sky is clear tonight!'],['V8fan','hello from the garage :)']];
-const A=(id,l)=>`<a data-go="${id}">${l}</a>`;
-function pg(title,c){return `<div class="tiny"><a data-go="home">WEB1996</a> &gt; ${title}</div><hr>${c}<div class="footer"><hr><p>[ ${A('home','Home')} | ${A('directory','Directory')} | ${A('search','Search')} | ${A('webring','Webring')} | ${A('guest','Guestbook')} ]</p><p>Copyright &copy; 1996 WEB1996 Internet Services. All rights reserved (fictional).</p><p><i>Best viewed with Netscape Navigator 3.0 at 800x600. Webmaster: <a data-go="mail">webmaster@web1996.net</a></i></p></div>`}
-const P={
-home:['http://www.web1996.net/','WEB1996 Home',()=>pg('Welcome to the World Wide Web',`
-<div class="center"><div class="logo">WEB<em>1996</em></div><h2>Welcome to the World Wide Web!</h2><p><b>Your window to the information superhighway.</b></p><p><span class="badge">NETSCAPE NOW!</span><span class="badge">100% HTML 2.0</span><span class="badge">NO FRAMES</span> <span class="uc"><b>UNDER CONSTRUCTION</b></span></p></div>
-<div class="marquee"><span>*** WELCOME, CYBERNAUT! *** New links added weekly! *** Sign the guestbook! *** Have a nice day on the information superhighway! ***</span></div>
-<p class="center"><font color="red"><b>* You are visitor number <span class="counter" id="hits">001996</span> *</b></font></p>
-<table class="cols"><tr><td class="side tile" valign="top"><b>IN THIS SITE</b><hr><p>&gt; ${A('directory','Web Directory')}</p><p>&gt; ${A('search','Search the Web')}</p><p>&gt; ${A('news','NetNews')}</p><p>&gt; ${A('games','Games &amp; Fun')}</p><p>&gt; ${A('cars','Cars &amp; Motors')}</p><p>&gt; ${A('space','Space &amp; Science')}</p><p>&gt; ${A('chat','Chat Room')}</p><p>&gt; ${A('mail','WebMail')}</p><p>&gt; ${A('ftp','FTP Archives')}</p><p>&gt; ${A('guest','Guestbook')}</p></td>
-<td valign="top"><h2>Greetings, fellow traveller!</h2><p>Welcome to WEB1996, a little independent corner of cyberspace. The web is young, strange and full of possibilities. Grab a cup of coffee, turn up your speakers and explore!</p>
-<div class="box"><center><b><font color="red"><span class="blink">!!!</span> WHAT'S NEW <span class="blink">!!!</span></font></b></center><ul><li>Our <b>Web Directory</b> has been reorganised.</li><li>New shareware links added to ${A('games','Pixel Palace')}.</li><li>Join the ${A('webring','Personal Homepage Webring')}!</li><li>Our ${A('guest','guestbook')} is open. Leave us a note!</li></ul></div>
-<h3>Featured Site of the Week</h3><p>* ${A('personal',"Justin's Home Page")} - computers, cars, space and other interesting things.</p></td></tr></table>
-<div class="webring"><b>THE PERSONAL HOMEPAGE WEBRING</b><br><br>[ ${A('webring','Previous')} ] [ ${A('webring','Random')} ] [ ${A('webring','Next')} ]</div>
-<div class="center"><span class="badge">Best viewed with Netscape 3</span><span class="badge">Made with Notepad</span><span class="badge">Please don't steal my graphics</span><p class="tiny">Page last updated: 11/19/96</p></div>`)],
-directory:['http://directory.web1996.net/','Web Directory',()=>pg('The Web Directory',`<div class="center"><h1>WEB DIRECTORY</h1><p><i>Yet another hierarchical officious oracle</i></p><p>${A('search','Search')} the directory or browse categories below.</p></div><hr><table class="dir"><tr><th colspan="2">Top Categories</th></tr>
-<tr><td><b>${A('news','Computers &amp; Internet')}</b><br><small>Hardware, software, online services</small></td><td><b>${A('games','Entertainment &amp; Games')}</b><br><small>Arcade, reviews, shareware</small></td></tr>
-<tr><td><b>${A('cars','Automobiles')}</b><br><small>Cars, motorsport, repair</small></td><td><b>${A('space','Science')}</b><br><small>Astronomy, space, physics</small></td></tr>
-<tr><td><b>${A('personal','Personal Home Pages')}</b><br><small>People on the web</small></td><td><b>${A('chat','Discussion &amp; Chat')}</b><br><small>Talk to other netizens</small></td></tr>
-<tr><td><b>${A('mail','Email Services')}</b><br><small>Electronic mail</small></td><td><b>${A('ftp','FTP Archives')}</b><br><small>Files and public archives</small></td></tr>
-<tr><td><b>${A('webring','Web Rings')}</b><br><small>Sites linked together</small></td><td><b>${A('help','Reference')}</b><br><small>Handbook and FAQ</small></td></tr></table>
-<h2>New additions</h2><ul><li>${A('personal',"Justin's Homepage")} - added today</li><li>${A('cars','MotorHead Garage')} - updated this week</li><li>${A('space','StarGazer Astronomy')} - updated yesterday</li></ul>`)],
-search:['http://altavista.web1996.net/','AltaVista Search',()=>pg('Search the Web',`<center><h1 style="font-family:Arial;color:#039">AltaVista<span style="color:red">!</span></h1><p><b>Discover the web.</b></p><form onsubmit="doSearch(event)"><input id="q" size="32" placeholder="Enter search words"> <button class="btn">Search</button></form><p class="tiny">Searching the WEB1996 index. Approximately 14 pages. (We are growing!)</p></center><div id="res"></div><hr><p>Try: ${['space','cars','games','computer','chat','mail'].map(w=>`<a onclick="preset('${w}')">${w}</a>`).join(', ')}</p>`)],
-news:['http://www.netnews.com/','NetNews',()=>pg('NetNews',`<center><h1>NETNEWS</h1><b>THE CYBERSPACE DAILY</b><p>Tuesday, November 19, 1996</p></center><hr><h2>Personal computers move into the living room</h2><p>Multimedia PCs are a common sight in family homes. CD-ROM encyclopedias, educational software and online services are changing how people use their computers.</p><h2>The modem age</h2><p>More households are discovering the World Wide Web. A modem, a telephone line and a little patience can open a window to the world. Please remember that while you are online, nobody can ring you!</p><h2>Is 28.8 enough?</h2><p>Faster 28.8 kbps modems are dropping in price. Will 33.6 be the last word in dial-up? Our experts think so.</p><h2>From the editor</h2><p>Keep exploring, keep asking questions, and take a break from the screen now and then.</p><p class="tiny">NetNews is a fictional publication.</p>`)],
-games:['http://www.pixelpalace.com/','Pixel Palace',()=>pg('Pixel Palace',`<center><h1>PIXEL PALACE</h1><b>SHAREWARE - REVIEWS - GAME TIPS</b></center><hr><h2>Welcome, player one!</h2><p>Home of the latest and greatest games (well, the ones we know about).</p><table class="dir"><tr><th>Game</th><th>Description</th><th>Rating</th></tr><tr><td><b>Castle of Pixels</b></td><td>A brave hero explores a very dangerous castle.</td><td>****</td></tr><tr><td><b>Turbo Circuit</b></td><td>Fast arcade racing. Keep your foot down!</td><td>****</td></tr><tr><td><b>Star Patrol</b></td><td>Protect the galaxy from space invaders.</td><td>*****</td></tr></table>
-<h2>Play now: Number Guess</h2><div class="box">I'm thinking of a number from 1 to 100. <input id="gn" size="4"> <button class="btn" onclick="guessNum()">Guess</button> <button class="btn" onclick="newNum()">New game</button><p id="gmsg"><b>Take a guess!</b></p></div>
-<h2>Cheat code of the week</h2><p><tt>UP, UP, DOWN, DOWN, LEFT, RIGHT...</tt> - a classic pattern!</p><p>${A('chat','Talk games in the chat lounge')} | ${A('ftp','Download shareware')}</p>`)],
-cars:['http://www.motorhead.org/','MotorHead Garage',()=>pg('MotorHead Garage',`<center><h1>MOTORHEAD GARAGE</h1><i>For the love of machines and the open road.</i></center><hr><h2>Welcome to the Garage</h2><p>Pull in, park up and talk cars. From tiny city runabouts to serious off-roaders, all enthusiasts are welcome.</p><div class="box"><b>THIS WEEK'S TOPIC:</b><br>What makes a great small 4x4? Size, capability, simplicity or character?<br><br>Vote: <button class="btn" onclick="vote('Size')">Size</button> <button class="btn" onclick="vote('Capability')">Capability</button> <button class="btn" onclick="vote('Simplicity')">Simplicity</button> <button class="btn" onclick="vote('Character')">Character</button><div id="votes"></div></div><h2>Notice board</h2><ul><li>Classic hatchbacks - appreciation thread</li><li>DIY maintenance: the basics</li><li>Best-looking dashboard of the decade?</li><li>Dream garage: choose three cars</li></ul><p>${A('chat','Visit the chatroom')} | ${A('guest','Sign our guestbook')}</p>`)],
-space:['http://www.stargazer.org/','StarGazer',()=>pg('StarGazer',`<center><h1>* STARGAZER *</h1><b>THE AMATEUR ASTRONOMY PAGE</b></center><hr><h2>Look up tonight!</h2><p>The night sky is a free planetarium. Find a dark spot, let your eyes adjust and see what you can discover.</p><table class="cols"><tr><td class="tile"><b>The Moon</b><br>Craters, phases and lunar exploration.</td><td class="tile"><b>The Planets</b><br>A beginner's guide to our solar system.</td></tr><tr><td class="tile"><b>Constellations</b><br>Find familiar patterns in the stars.</td><td class="tile"><b>Telescopes</b><br>Getting started with backyard astronomy.</td></tr></table>
-<h2>Weight on other worlds</h2><div class="box">Your weight on Earth: <input id="wt" size="5" value="150"> lbs <button class="btn" onclick="planets()">Calculate</button><div id="pw"></div></div><h2>Space fact</h2><p>Light from the Sun takes about eight minutes to reach Earth. You always see the Sun as it was minutes ago. (Never look directly at it!)</p>`)],
-personal:['http://www.geocities.com/justin_jct/','Justin\'s Home Page',()=>pg("Justin's Home Page",`<center><h1>* JUSTIN'S HOME PAGE *</h1><p><font color="red"><b>Welcome to my homepage!</b></font></p><p><span class="uc"><b>UNDER CONSTRUCTION</b></span></p><p><b>Computers - Space - Cars - Making Things</b></p></center><hr><h2>A little about me</h2><p>Hello, fellow surfer! This is my personal corner of the World Wide Web. I like technology, computers, space and automobiles. Check out my favourite links below.</p><h2>Cool places on the web</h2><ul><li>${A('news','NetNews')}</li><li>${A('space','StarGazer')}</li><li>${A('cars','MotorHead Garage')}</li><li>${A('games','Pixel Palace')}</li></ul><h2>Sign my guestbook!</h2><p>${A('guest','Click here to leave a message.')}</p><p>${A('webring','Part of the Personal Homepage Webring')}</p><p class="tiny">Last updated: 11/18/96. You are visitor number <span class="counter">000742</span>.</p>`)],
-webring:['http://ring.web1996.net/','Personal Homepage Webring',()=>pg('Webring',`<center><h1>THE PERSONAL HOMEPAGE WEBRING</h1></center><p>A ring of friendly personal sites. Click <b>Random</b> to surf.</p><table class="dir"><tr><th>Site</th><th>Owner</th></tr><tr><td>${A('personal',"Justin's Home Page")}</td><td>Justin</td></tr><tr><td>${A('cars','MotorHead Garage')}</td><td>The Garage Crew</td></tr><tr><td>${A('space','StarGazer')}</td><td>Stella</td></tr><tr><td>${A('games','Pixel Palace')}</td><td>Pixel Pete</td></tr></table><p class="center"><button class="btn" onclick="ringRandom()">Random Site</button></p><p class="tiny">Want to join? Email the RingMaster!</p>`)],
-chat:['http://irc.web1996.net/','IRC WebChat',()=>pg('IRC WebChat',`<center><h1>IRC WEBCHAT</h1><b>Internet Relay Chat - #web1996</b></center><p id="who"></p><div class="chat" id="chatlog"></div><form onsubmit="sendChat(event)"><p>Nickname: <input id="nick" value="${esc(nick)}" size="12" maxlength="14"> Message: <input id="msg" size="28" maxlength="120" required autocomplete="off"> <button class="btn">Say</button></p></form><p class="tiny">Commands: /me, /nick name, /time, /help. This is a simulated chat: nobody real is connected.</p>`)],
-mail:['http://webmail.web1996.net/','WebMail',()=>pg('WebMail',`<center><h1>WEBMAIL</h1><b>You've got (simulated) mail!</b></center><hr><table class="dir"><tr><th>From</th><th>Subject</th><th>Date</th></tr><tr><td>SysOp</td><td><a onclick="readMail(0)">Welcome to WEB1996!</a></td><td>11/19/96</td></tr><tr><td>RingMaster</td><td><a onclick="readMail(1)">Your webring invitation</a></td><td>11/18/96</td></tr><tr><td>Bill@home</td><td><a onclick="readMail(2)">FWD: FWD: FWD: Funny joke!!!</a></td><td>11/15/96</td></tr></table><div id="msgv"></div><hr><h2>Compose</h2><form onsubmit="sendMail(event)">To: <input id="mto" size="28" placeholder="name@host.net" required><br>Subject: <input id="msub" size="28"><br><textarea id="mbody" rows="4" cols="40"></textarea><br><button class="btn">Send</button></form><p class="tiny">Local simulation: nothing is ever sent.</p>`)],
-ftp:['ftp://ftp.web1996.net/pub/','FTP Archive',()=>pg('FTP Archive',`<h1>FTP.WEB1996.NET</h1><p><b>Index of /pub/</b></p><table class="dir"><tr><th>Name</th><th>Description</th></tr><tr><td><a onclick="ftpDir('games')">/games/</a></td><td>Shareware games</td></tr><tr><td><a onclick="ftpDir('utilities')">/utilities/</a></td><td>Useful little programs</td></tr><tr><td><a onclick="ftpDir('docs')">/docs/</a></td><td>Guides and text files</td></tr></table><div id="ftpd"></div><p class="tiny">FTP is simulated. Downloads show a transfer dialog only.</p>`)],
-guest:['http://guestbook.web1996.net/','Guestbook',()=>pg('Guestbook',`<center><h1>WEB1996 GUESTBOOK</h1><p>Sign the book! Let us know you were here.</p></center><div id="entries">${guestbook.length?guestbook.map(g=>`<div class="box"><b>${esc(g.name)}</b>${g.home?` (<a onclick="popup('Netscape','Unable to locate the server: ${esc(g.home).replace(/'/g,'')}')">homepage</a>)`:''} wrote on ${esc(g.date)}:<br>${esc(g.msg)}</div>`).join(''):'<p>No signatures yet. Be the first!</p>'}</div><hr><h2>Add your signature</h2><form onsubmit="sign(event)"><p>Your name: <input id="gname" maxlength="25" required></p><p>Your homepage: <input id="ghome" placeholder="http://..." size="30"></p><p>Your message:<br><textarea id="gmsg" rows="4" cols="38" maxlength="180" required></textarea></p><button class="btn">Sign Guestbook</button> <button type="button" class="btn" onclick="clearGuest()">Clear book</button></form>`)],
-help:['http://help.web1996.net/','Handbook',()=>pg('Netscape Handbook',`<h1>Handbook &amp; FAQ</h1><h2>How do I visit a website?</h2><p>Type an address in the Location box and press Enter, or click a blue underlined link. Try <tt>www.web1996.net</tt>, <tt>yahoo.com</tt> or <tt>altavista.com</tt>.</p><h2>Why is it slow?</h2><p>Because it is 1996. Please be patient. The internet is not instant coffee.</p><h2>Keyboard</h2><p>Alt+Left / Alt+Right = Back / Forward. Ctrl+D = Bookmark. Ctrl+U = Document Source. Ctrl+L = Open Location.</p><h2>Are these real websites?</h2><p>No. WEB1996 is a fictional, self-contained internet simulator. Everything is invented and runs locally.</p>`)],
-whatsnew:['http://home.netscape.com/home/whats-new.html','What\'s New!',()=>pg("What's New",`<center><h1>WHAT'S NEW!</h1></center><ul><li>11/19/96 - Number guessing game at ${A('games','Pixel Palace')}</li><li>11/19/96 - Chat commands (/me, /nick, /time)</li><li>11/18/96 - ${A('webring','Webring')} launched</li><li>11/17/96 - Moon weights calculator at ${A('space','StarGazer')}</li></ul>`)],
-src:['view-source:','Document Source',()=>`<h2>Document Source</h2><pre class="src">${esc(srcOf?P[srcOf][2]():'')}</pre>`],
-nf:['','Not Found',()=>pg('404',`<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p><hr><address>Apache/1.1.3 Server at www.web1996.net Port 80</address><p>${A('home','Return to the home page')}</p>`)]
+const pages={
+home:{url:'http://www.web1996.net/',title:'WEB1996 Home',fn:home},
+directory:{url:'http://directory.web1996.net/',title:'Yahoo!-style Web Directory',fn:directory},
+search:{url:'http://altavista.web1996.net/',title:'AltaVista-ish Search',fn:search},
+news:{url:'http://www.netnews.com/',title:'NetNews',fn:news},
+games:{url:'http://www.pixelpalace.com/',title:'Pixel Palace',fn:games},
+cars:{url:'http://www.motorhead.org/',title:'MotorHead Garage',fn:cars},
+space:{url:'http://www.stargazer.org/',title:'StarGazer',fn:space},
+personal:{url:'http://www.geocities.com/justin_jct/',title:"Justin's Home Page",fn:personal},
+chat:{url:'http://irc.web1996.net/',title:'IRC WebChat',fn:chat},
+mail:{url:'http://webmail.web1996.net/',title:'WebMail',fn:mail},
+ftp:{url:'ftp://ftp.web1996.net/pub/',title:'FTP Archive',fn:ftp},
+help:{url:'http://help.web1996.net/',title:'Help & FAQ',fn:help},
+guest:{url:'http://guestbook.web1996.net/',title:'Guestbook',fn:guest}
 };
-const norm=u=>u.trim().toLowerCase().replace(/^(https?|ftp):\/\//,'').replace(/^www\./,'').replace(/\/(index\.html?)?$/,'');
-const alias={'web1996.net':'home','yahoo.com':'directory','altavista.com':'search','altavista.digital.com':'search','geocities.com':'personal','netscape.com':'whatsnew','home.netscape.com':'whatsnew','about:home':'home','about:':'help'};
-function resolve(u){const n=norm(u);if(!n)return'home';for(const k in P)if(P[k][0]&&norm(P[k][0])===n)return k;if(alias[n])return alias[n];return null}
-function setStatus(t){$('status').textContent=t}
-function loadPage(id,done){
- if(!P[id]){id='nf'}
- clearInterval(timer);cur=id;$('throb').classList.add('go');$('url').value=id==='src'?'view-source:'+P[srcOf][0]:P[id][0];
- const steps=[['Looking up host '+(P[id][0].replace(/^\w+:\/\//,'').split('/')[0]||'host')+'...',20],['Host contacted. Waiting for reply...',45],['Transferring data...',75],['Document: Done',100]];let i=0;
- $('bar').style.width='5%';setStatus(steps[0][0]);
- timer=setInterval(()=>{i++;if(i<steps.length){setStatus(steps[i][0]);$('bar').style.width=steps[i][1]+'%'}if(i>=steps.length){clearInterval(timer);timer=null;render(id);if(done)done()}},online?140:260);
-}
-function render(id){
- $('page').innerHTML=P[id][2]();$('throb').classList.remove('go');$('bar').style.width='0';
- document.title='Netscape - ['+P[id][1]+']';$('cap').textContent=document.title;setStatus('Document: Done');$('page').scrollTop=0;scrollTo(0,0);
- $('bFwd').disabled=!fut.length;$('bBack').disabled=!hist.length;
- if(id==='home'){const h=$('hits');if(h)h.textContent=String(hits).padStart(6,'0')}
- if(id==='chat')chatInit();if(id==='games')newNum();
-}
-function stop(){if(timer){clearInterval(timer);timer=null;$('throb').classList.remove('go');$('bar').style.width='0';setStatus('Transfer interrupted!')}stopChat()}
-function go(id){if(!P[id])id='nf';if(id===cur&&id!=='src'){reload();return}stopChat();hist.push(cur);fut=[];loadPage(id)}
-function back(){if(hist.length){stopChat();fut.push(cur);loadPage(hist.pop())}}
-function forward(){if(fut.length){stopChat();hist.push(cur);loadPage(fut.pop())}}
-function reload(){stopChat();loadPage(cur)}
-function addressGo(){const u=$('url').value;const id=resolve(u);if(id)return go(id);const n=norm(u);if(/^[\w-]+(\.[\w-]+)+/.test(n)&&n.startsWith('web1996.net'))return go('nf');popup('Netscape','Unable to locate the server: '+esc(n.split('/')[0]||u)+'. The server does not have a DNS entry. Check the server name in the URL and try again.');}
-// dial-up
-function dial(){const s=['Initializing modem...','Dialing 555-0196...','Connecting at 28,800 baud...','Verifying username and password...','Logged in to WEB1996 ISP.'];let i=0;$('net').textContent='Dialing...';setStatus(s[0]);const t=setInterval(()=>{i++;setStatus(s[i]);if(i===s.length-1){clearInterval(t);online=true;$('net').textContent='Online 28.8k';setTimeout(()=>setStatus('Document: Done'),900)}},650)}
-// menus
-const M={File:[['New Window',()=>popup('Netscape','Only one window may be open in this version.')],['Open Location...',()=>{$('url').focus();$('url').select()}],['Save As...',()=>popup('Save As','The file would be saved as '+P[cur][1]+'.htm')],['-'],['Print...',()=>window.print()],['-'],['Exit',()=>popup('Exit','Surely you are not leaving the information superhighway?')]],
-Edit:[['Copy',()=>document.execCommand&&document.execCommand('copy')],['Select All',()=>{const r=document.createRange();r.selectNodeContents($('page'));const s=getSelection();s.removeAllRanges();s.addRange(r)}],['Find...',()=>{const q=prompt('Find in page:');if(q&&(!window.find||!window.find(q)))popup('Find','Search string not found.')}]],
-View:[['Reload',reload],['Document Source',viewSource],['-'],['Increase Font',()=>fs(2)],['Decrease Font',()=>fs(-2)]],
-Go:[['Back',back],['Forward',forward],['Home',()=>go('home')],['-'],['__history']],
-Bookmarks:[['Add Bookmark',addBook],['-'],['__books']],
-Options:[['General Preferences...',()=>popup('Options','Auto Load Images: ON\nShow Toolbar: ON\nFonts: Times New Roman')],['Network Preferences...',()=>popup('Options','Connection: Modem 28,800 baud')]],
-Directory:[['Netscape\'s Home',()=>go('whatsnew')],['Web Directory',()=>go('directory')],['Search',()=>go('search')],['Webring',()=>go('webring')]],
-Help:[['Handbook',()=>go('help')],['About Netscape',()=>popup('About Netscape','Netscape Navigator 3.0 (WEB1996 edition)\nCopyright 1996. Fictional.')]]};
-let size=16,openM=null;
-function fs(d){size=Math.max(10,Math.min(30,size+d));$('page').style.fontSize=size+'px'}
-function viewSource(){if(cur==='src')return;srcOf=cur;go('src')}
-function addBook(){if(!P[cur]||cur==='src'||cur==='nf')return;if(!books.includes(cur))books.push(cur);lsSet('w96books',books);popup('Bookmarks','Added: '+P[cur][1])}
-function menuItems(n){let out=[];for(const it of M[n]){if(it[0]==='__history'){hist.slice(-8).reverse().forEach(h=>out.push([P[h][1],()=>go(h)]))}else if(it[0]==='__books'){books.forEach(b=>P[b]&&out.push([P[b][1],()=>go(b)]));out.push(['-']);out.push(['Clear Bookmarks',()=>{books=[];lsSet('w96books',books)}])}else out.push(it)}return out}
-function buildMenu(){$('menubar').innerHTML=Object.keys(M).map(k=>`<span data-m="${k}">${k}</span>`).join('')}
-function closeMenu(){document.querySelectorAll('.dd').forEach(d=>d.remove());document.querySelectorAll('.menubar>span.on').forEach(s=>s.classList.remove('on'));openM=null}
-function openMenu(sp){const n=sp.dataset.m;closeMenu();openM=n;sp.classList.add('on');const d=document.createElement('div');d.className='dd';d.style.left=sp.offsetLeft+'px';
- const its=menuItems(n);its.forEach(it=>{if(it[0]==='-'){d.appendChild(document.createElement('hr'));return}const e=document.createElement('div');e.textContent=it[0];e.onclick=ev=>{ev.stopPropagation();closeMenu();it[1]()};d.appendChild(e)});const mb=$('menubar');mb.appendChild(d);d.style.top=(sp.offsetTop+sp.offsetHeight)+'px';d.style.left=Math.max(0,Math.min(sp.offsetLeft,mb.clientWidth-d.offsetWidth))+'px'}
-document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){e.stopPropagation();return m.classList.contains('on')?closeMenu():openMenu(m)}closeMenu();const l=e.target.closest('[data-go]');if(l){e.preventDefault();go(l.dataset.go)}});
-document.addEventListener('mouseover',e=>{const m=e.target.closest('[data-m]');if(m&&openM&&openM!==m.dataset.m)openMenu(m);const l=e.target.closest('[data-go]');if(l&&P[l.dataset.go])setStatus(P[l.dataset.go][0])});
-document.addEventListener('mouseout',e=>{if(e.target.closest('[data-go]')&&!timer)setStatus('Document: Done')});
-// popup
-function popup(t,m){const d=document.createElement('div');d.className='pop';d.innerHTML=`<div class="pb"><div class="ph">${esc(t)}</div><div class="pbody">${esc(m).replace(/\n/g,'<br>')}<button class="btn">OK</button></div></div>`;const b=d.querySelector('button');b.onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};document.body.appendChild(d);b.focus()}
-// features
-function doSearch(e){e&&e.preventDefault();const q=$('q').value.toLowerCase().trim();if(!q){$('res').innerHTML='<p>Please enter a search word.</p>';return}
- const idx={news:'netnews computer technology modem news internet',games:'pixel palace games arcade shareware game',cars:'motorhead garage cars engines automobiles 4x4',space:'stargazer space planets astronomy moon stars',personal:'justin home page personal homepage computer',chat:'irc chat room people talk',mail:'webmail mail email',ftp:'ftp files download archive shareware',webring:'webring ring personal homepages',guest:'guestbook sign',help:'help handbook faq'};
- const h=Object.keys(idx).filter(k=>(idx[k]+' '+P[k][1].toLowerCase()).includes(q));
- $('res').innerHTML=`<hr><b>Search results for: ${esc(q)}</b><p>${h.length} document(s) found.</p>`+(h.length?h.map(k=>`<p><b>${A(k,P[k][1])}</b><br><font color="green" size="2">${P[k][0]}</font></p>`).join('<hr>'):'<p>No documents found. Try another search term.</p>')}
-function preset(w){$('q').value=w;doSearch()}
-let target=1;function newNum(){target=1+Math.floor(Math.random()*100);const m=$('gmsg');if(m)m.innerHTML='<b>Take a guess!</b>'}
-function guessNum(){const v=parseInt($('gn').value,10);const m=$('gmsg');if(!(v>=1&&v<=100)){m.innerHTML='<b>Enter a number from 1 to 100.</b>';return}m.innerHTML=v===target?'<b class="red"><font color="red">You win!!! Press New game.</font></b>':v<target?'<b>Too low!</b>':'<b>Too high!</b>'}
-let tally=ls('w96votes',{Size:0,Capability:0,Simplicity:0,Character:0});
-function vote(k){tally[k]=(tally[k]||0)+1;lsSet('w96votes',tally);showVotes()}
-function showVotes(){const e=$('votes');if(!e)return;const t=Object.values(tally).reduce((a,b)=>a+b,0)||1;e.innerHTML='<br>'+Object.keys(tally).map(k=>`${k}: ${'#'.repeat(Math.round(tally[k]/t*20))} ${tally[k]}`).join('<br>')}
-function planets(){const w=parseFloat($('wt').value);if(!(w>0)){$('pw').textContent='Please enter a weight.';return}const f={Moon:.165,Mars:.38,Venus:.91,Jupiter:2.34,Saturn:1.06,Pluto:.06};$('pw').innerHTML='<table class="dir">'+Object.keys(f).map(k=>`<tr><td>${k}</td><td>${(w*f[k]).toFixed(1)} lbs</td></tr>`).join('')+'</table>'}
-function ringRandom(){const r=['personal','cars','space','games'];go(r[Math.floor(Math.random()*r.length)])}
-const mails=[['SysOp','Hello, netizen! Welcome to WEB1996. Explore the web, sign the guestbook and have fun. Keep surfing!'],['RingMaster','You have been invited to join the Personal Homepage Webring. Put our button on your page and reply with your URL.'],['Bill@home','Subject: FWD: FWD: FWD: Funny joke!!!\n\nSend this to 10 people or your modem will explode.']];
-function readMail(i){$('msgv').innerHTML=`<hr><div class="box"><b>From:</b> ${esc(mails[i][0])}<br><br>${esc(mails[i][1]).replace(/\n/g,'<br>')}</div>`}
-function sendMail(e){e.preventDefault();popup('Mail','Message to '+$('mto').value+' queued... and delivered to the void. (Simulation only.)');e.target.reset()}
-const FT={games:['castle.zip 412K','turbo.zip 380K','starpat.zip 295K'],utilities:['pkzip.exe 48K','scandisk.zip 120K','winzip.zip 540K'],docs:['faq.txt 12K','modem.txt 8K','html.txt 21K']};
-function ftpDir(f){$('ftpd').innerHTML=`<hr><b>Index of /pub/${f}/</b><ul>${FT[f].map(x=>`<li><a onclick="ftpGet('${x.split(' ')[0]}')">${x}</a></li>`).join('')}</ul>`}
-function ftpGet(n){popup('Transfer','Receiving '+n+'...\nTransfer complete at 2.8 KB/sec.\n(Simulation: no file was downloaded.)')}
-function sign(e){e.preventDefault();guestbook.unshift({name:$('gname').value.trim(),home:$('ghome').value.trim(),msg:$('gmsg').value.trim(),date:new Date().toLocaleDateString()});guestbook=guestbook.slice(0,30);lsSet('w96guest',guestbook);render('guest')}
-function clearGuest(){guestbook=[];lsSet('w96guest',guestbook);render('guest')}
-// chat
-let chatT=null;const bots=['pixelkid','star_gazer','V8fan'],says=['lol :)','anyone have a good URL?','brb, phone rang','my mom needs the phone line!','try the shareware page','a/s/l?','cool!','28.8 is so fast now'];
-function chatLine(n,m,act){const l=$('chatlog');if(!l)return;const p=document.createElement('p');p.textContent=act?`* ${n} ${m}`:`<${n}> ${m}`;l.appendChild(p);l.scrollTop=l.scrollHeight}
-function chatInit(){chatlog.forEach(m=>chatLine(m[0],m[1],m[2]));$('who').textContent='There are 4 people in this channel.';chatT=setInterval(()=>{if(Math.random()<.5){const n=bots[Math.floor(Math.random()*3)],m=says[Math.floor(Math.random()*says.length)];chatlog.push([n,m]);chatLine(n,m)}},4500)}
-function stopChat(){clearInterval(chatT);chatT=null}
-function sendChat(e){e.preventDefault();nick=($('nick').value.trim()||'NetSurfer').slice(0,14);let m=$('msg').value.trim();$('msg').value='';if(!m)return;const add=(n,t,a)=>{chatlog.push([n,t,a]);chatLine(n,t,a)};
- if(m.startsWith('/me '))add(nick,m.slice(4),1);else if(m.startsWith('/nick ')){const o=nick;nick=m.slice(6).trim().slice(0,14)||nick;$('nick').value=nick;add('SysOp',o+' is now known as '+nick)}else if(m==='/time')add('SysOp','Server time: '+new Date().toLocaleTimeString());else if(m==='/help')add('SysOp','Commands: /me /nick /time /help');else{add(nick,m);if(Math.random()>.2)setTimeout(()=>{if(chatT)add(bots[Math.floor(Math.random()*3)],says[Math.floor(Math.random()*says.length)])},900)}}
-// keys
+let current='home',history=[],future=[],connected=false;
+let guestbook=[];
+try{guestbook=JSON.parse(localStorage.getItem('w96guest')||'[]');if(!Array.isArray(guestbook))guestbook=[];}catch(e){guestbook=[];}
+let chatlog=[['SysOp','Welcome to #web1996. Please keep it friendly.'],['pixelkid','anyone got the new shareware game?'],['star_gazer','the sky is clear tonight!'],['V8fan','hello from the garage :)']];
+const $=x=>document.getElementById(x);
+function A(id,label){return `<a href="#" onclick="go('${id}');return false">${label}</a>`}
+function page(title,content){return `<div class="tiny"><a onclick="go('home')">WEB1996</a> &gt; ${title}</div><hr>${content}<div class="footer"><hr><p> [ ${A('home','Home')} | ${A('directory','Directory')} | ${A('search','Search')} | ${A('guest','Guestbook')} ] </p><p>Copyright © 1996 WEB1996 Internet Services. All rights reserved (fictional).</p><p><i>This page is best viewed with Netscape Navigator 3.0 at 800×600.</i></p></div>`}
+function home(){return page('Welcome to the World Wide Web',`
+<div class="center"><div class="logo">WEB<em>1996</em></div><h2>Welcome to the World Wide Web!</h2><p><b>Your window to the information superhighway.</b></p><p><span class="badge">NETSCAPE NOW!</span> <span class="badge">100% HTML</span> <span class="badge">UNDER CONSTRUCTION</span></p></div>
+<div class="marquee"><span>*** WELCOME, CYBERNAUT! *** New links added weekly! *** Sign the guestbook! *** Have a nice day on the information superhighway! ***</span></div>
+<p class="center"><font color="red"><b>★ You are visitor number <span class="counter" id="hits">000001</span> ★</b></font></p>
+<table width="100%"><tr><td width="27%" valign="top" class="tile"><b>IN THIS SITE</b><hr><p>[DIR] ${A('directory','Web Directory')}</p><p>🔎 ${A('search','Search the Web')}</p><p>📰 ${A('news','News & Technology')}</p><p>[GAME] ${A('games','Games & Fun')}</p><p>[AUTO] ${A('cars','Cars & Motors')}</p><p>[SCOPE] ${A('space','Space & Science')}</p><p>[CHAT] ${A('chat','Chat Room')}</p><p>[MAIL] ${A('mail','WebMail')}</p><p>[FTP] ${A('ftp','FTP Archives')}</p><p>[BOOK] ${A('guest','Guestbook')}</p></td><td valign="top"><h2>Greetings, fellow traveller!</h2><p>Welcome to WEB1996, a little independent corner of cyberspace. The web is young, strange and full of possibilities. Grab a cup of coffee, turn up your speakers and explore!</p><div class="sitebox"><center><b class="red">!!! WHAT'S NEW !!!</b></center><ul><li>Our <b>Web Directory</b> has been reorganised.</li><li>New shareware links added to Pixel Palace.</li><li>Visit the brand-new MotorHead discussion board.</li><li>Our guestbook is open. Leave us a note!</li></ul></div><h3>Featured Site of the Week</h3><p>★ ${A('personal',"Justin's Home Page")} — computers, cars, space and other interesting things.</p><h3>Recommended links</h3><p>${A('news','NetNews')} · ${A('games','Pixel Palace')} · ${A('space','StarGazer')} · ${A('cars','MotorHead')}</p></td></tr></table>
+<div class="webring"><b>[WWW] THE PERSONAL HOMEPAGE WEBRING</b><br><br>[ ${A('personal','Previous')} ] [ <u>Random</u> ] [ ${A('personal','Next')} ]<br><small>Want to join? Email the RingMaster!</small></div>
+<div class="center"><p><img alt="[Best viewed with Netscape]" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"> <span class="badge">Best viewed with Netscape 3</span> <span class="badge">Please don't steal my graphics</span></p><p class="tiny">Page last updated: 11/19/96</p></div>`)}
+function directory(){return page('The Web Directory',`<div class="center"><h1>Yahoo! — WEB DIRECTORY</h1><p><i>Yet another hierarchical officious oracle</i></p><p>${A('search','Search')} the directory or browse categories below.</p></div><hr><table class="directory"><tr><th colspan="2">Top Categories</th></tr><tr><td>[PC] <b>${A('news','Computers & Internet')}</b><br><small>Hardware, software, online services</small></td><td>[GAME] <b>${A('games','Entertainment & Games')}</b><br><small>Arcade, reviews, shareware</small></td></tr><tr><td>[AUTO] <b>${A('cars','Automobiles')}</b><br><small>Cars, motorsport, repair</small></td><td>[SCI] <b>${A('space','Science')}</b><br><small>Astronomy, space, physics</small></td></tr><tr><td>[USER] <b>${A('personal','Personal Home Pages')}</b><br><small>People on the web</small></td><td>[CHAT] <b>${A('chat','Discussion & Chat')}</b><br><small>Talk to other netizens</small></td></tr><tr><td>[MAIL] <b>${A('mail','Email Services')}</b><br><small>Electronic mail</small></td><td>[FTP] <b>${A('ftp','FTP Archives')}</b><br><small>Files and public archives</small></td></tr></table><h2>New additions</h2><ul><li>${A('personal',"Justin's Homepage")} — added today</li><li>${A('cars','MotorHead Garage')} — updated this week</li><li>${A('space','StarGazer Astronomy')} — updated yesterday</li></ul>`)}
+function search(){return page('Search the Web',`<center><h1 style="font-family:Arial;color:#003399">AltaVista<span style="color:red">!</span></h1><p><b>Discover the web.</b></p><input id="q" size="35" placeholder="Enter search words"><button class="oldbutton" onclick="doSearch()">Search</button><p class="tiny">Search the WEB1996 index. Approximately 12 pages. (We are growing!)</p></center><div id="searchresults"></div><hr><p>Try: <a onclick="preset('space')">space</a>, <a onclick="preset('cars')">cars</a>, <a onclick="preset('games')">games</a>, <a onclick="preset('computer')">computer</a></p>`)}
+function preset(q){$('q').value=q;doSearch()}
+function doSearch(){let q=$('q').value.toLowerCase().trim();let all=[['news','NetNews','Computers and technology news','computer technology'],['games','Pixel Palace','Games, reviews and shareware','games arcade'],['cars','MotorHead Garage','Automobiles and motoring','cars engines'],['space','StarGazer','Astronomy and space exploration','space planets'],['personal',"Justin's Home Page",'A personal homepage','justin computer'],['chat','IRC WebChat','Online chat room','chat people'],['mail','WebMail','Electronic mail service','mail email'],['ftp','FTP Archive','Public file archive','ftp files']];let hits=all.filter(x=>(x.join(' ')).toLowerCase().includes(q));$('searchresults').innerHTML=`<hr><b>Search results for: ${esc(q)}</b><p>${hits.length} document(s) found.</p>`+(hits.length?hits.map(x=>`<p><b>${A(x[0],x[1])}</b><br>${x[2]}<br><font color="green" size="2">${pages[x[0]].url}</font></p>`).join('<hr>'):'<p>No documents found. Try another search term.</p>')}
+function news(){return page('NetNews',`<center><h1>NETNEWS</h1><b>THE CYBERSPACE DAILY</b><p>Tuesday, November 19, 1996</p></center><hr><h2>Personal computers move into the living room</h2><p>Multimedia computers are becoming a common sight in family homes. CD-ROM encyclopedias, educational software and online services are changing how people use their PCs.</p><h2>The modem age</h2><p>More households are discovering the World Wide Web. A modem, a telephone line and a little patience can open a window to the world.</p><h2>From the editor</h2><p>Keep exploring, keep asking questions, and remember to take a break from the screen now and then.</p><p class="tiny">NetNews is a fictional publication for this simulation.</p>`)}
+function games(){return page('Pixel Palace',`<center><h1>[GAME] PIXEL PALACE</h1><b>SHAREWARE • REVIEWS • GAME TIPS</b></center><hr><h2>Welcome, player one!</h2><p>Welcome to the Palace, home of the latest and greatest games (well, the ones we know about).</p><table class="directory"><tr><th>Game</th><th>Description</th><th>Rating</th></tr><tr><td><b>Castle of Pixels</b></td><td>A brave hero explores a very dangerous castle.</td><td>★★★★☆</td></tr><tr><td><b>Turbo Circuit</b></td><td>Fast arcade racing. Keep your foot down!</td><td>★★★★☆</td></tr><tr><td><b>Star Patrol</b></td><td>Protect the galaxy from space invaders.</td><td>★★★★★</td></tr></table><h2>Cheat code of the week</h2><p><tt>UP, UP, DOWN, DOWN, LEFT, RIGHT...</tt> — a classic pattern. Does it work? Try it in your favourite game!</p><p>${A('chat','Talk games in the IRC lounge')}</p>`)}
+function cars(){return page('MotorHead Garage',`<center><h1>[RACE] MOTORHEAD GARAGE</h1><i>For the love of machines and the open road.</i></center><hr><h2>Welcome to the Garage</h2><p>Pull in, park up and talk about cars. From tiny city runabouts to serious off-roaders, all enthusiasts are welcome.</p><div class="sitebox"><b>THIS WEEK'S TOPIC:</b><br>What makes a great small 4x4? Size, capability, simplicity or character?</div><h2>Garage notice board</h2><ul><li>Classic hatchbacks — appreciation thread</li><li>DIY maintenance: the basics</li><li>Best-looking dashboard of the decade?</li><li>Dream garage: choose three cars</li></ul><p>${A('chat','Visit the chatroom')} | ${A('guest','Sign our guestbook')}</p>`)}
+function space(){return page('StarGazer',`<center><h1>✦ STARGAZER ✦</h1><b>THE AMATEUR ASTRONOMY PAGE</b></center><hr><h2>Look up tonight!</h2><p>The night sky is a free planetarium. Find a dark location, let your eyes adjust and see what you can discover.</p><table width="100%"><tr><td>[MOON] <b>The Moon</b><br>Learn about craters, phases and lunar exploration.</td><td>[PLANET] <b>The Planets</b><br>A beginner's guide to our solar system.</td></tr><tr><td>[STAR] <b>Constellations</b><br>Find familiar patterns in the stars.</td><td>[SCOPE] <b>Telescopes</b><br>Getting started with backyard astronomy.</td></tr></table><h2>Space fact</h2><p>Light from the Sun takes about eight minutes to reach Earth. When you look at the Sun (never directly!), you are seeing it as it was minutes ago.</p>`)}
+function personal(){return page("Justin's Home Page",`<center><h1>★ JUSTIN'S HOME PAGE ★</h1><p><font color="red"><b>Welcome to my homepage!</b></font></p><p><span class="badge">UNDER CONSTRUCTION</span></p><div style="font-size:40px">[PC] &nbsp; [ROCKET] &nbsp; [CAR]</div><p><b>Computers • Space • Cars • Making Things</b></p></center><hr><h2>A little about this page</h2><p>Hello, fellow surfer! This is my personal corner of the World Wide Web. I like technology, computers, space and automobiles. Check out my favourite links below.</p><h2>Cool places on the web</h2><ul><li>${A('news','NetNews')}</li><li>${A('space','StarGazer')}</li><li>${A('cars','MotorHead Garage')}</li><li>${A('games','Pixel Palace')}</li></ul><h2>Sign my guestbook!</h2><p>${A('guest','Click here to leave a message.')}</p><p class="tiny">Last updated: 11/18/96. You are visitor number <span class="counter">000742</span>.</p>`)}
+function chat(){return page('IRC WebChat',`<center><h1>IRC WEBCHAT</h1><b>Internet Relay Chat — #web1996</b></center><p>There are 4 people in this channel.</p><div class="chat" id="chatlog">${chatlog.map(m=>`<p>&lt;${esc(m[0])}&gt; ${esc(m[1])}</p>`).join('')}</div><form onsubmit="sendChat(event)"><p>Nickname: <input id="nick" value="NetSurfer" size="12"> Message: <input id="msg" size="25" maxlength="120" required> <button class="oldbutton">Say</button></p></form><p class="tiny">This is a simulated chat. No real people are connected.</p>`)}
+function sendChat(e){e.preventDefault();let n=$('nick').value.trim()||'NetSurfer',m=$('msg').value.trim();if(!m)return;chatlog.push([n,m]);let replies=['lol :)','anyone have a good URL?','brb, phone rang','welcome to the channel!','cool!'];if(Math.random()>.2)chatlog.push(['pixelkid',replies[Math.floor(Math.random()*replies.length)]]);loadPage('chat');$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function mail(){return page('WebMail',`<center><h1>[MAIL] WEBMAIL</h1><b>You've got (simulated) mail!</b></center><hr><table class="directory"><tr><th>From</th><th>Subject</th><th>Date</th></tr><tr><td>SysOp</td><td><a onclick="alertMail()">Welcome to WEB1996!</a></td><td>11/19/96</td></tr><tr><td>RingMaster</td><td><a onclick="alertMail()">Your webring invitation</a></td><td>11/18/96</td></tr></table><p class="tiny">Click a subject to read. This is a local mail simulation; messages are not sent or received.</p>`)}
+function alertMail(){popup('Message from SysOp','Hello, netizen! Welcome to WEB1996. Explore the web, sign the guestbook and have fun. Keep surfing!')}
+function ftp(){return page('FTP Archive',`<h1>[FTP] FTP.WEB1996.NET</h1><p><b>Index of /pub/</b></p><p>Welcome to the public file archive. Select a directory to browse its fictional contents.</p><table class="directory"><tr><th>Name</th><th>Description</th><th>Type</th></tr><tr><td>[DIR] <a onclick="ftpFolder('games')">/games/</a></td><td>Shareware game listings</td><td>Directory</td></tr><tr><td>[DIR] <a onclick="ftpFolder('utilities')">/utilities/</a></td><td>Useful little programs</td><td>Directory</td></tr><tr><td>[DIR] <a onclick="ftpFolder('docs')">/docs/</a></td><td>Guides and text files</td><td>Directory</td></tr></table><p class="tiny">FTP browsing is simulated. No files are downloaded.</p><div id="ftpdetail"></div>`)}
+function ftpFolder(f){$('ftpdetail').innerHTML=`<hr><b>Index of /pub/${f}/</b><ul><li>${f==='games'?'readme.txt':'welcome.txt'} — <a onclick="popup('Text file','This is a sample archive listing from the WEB1996 FTP server.')">View</a></li><li>00_INDEX.TXT — <a onclick="popup('00_INDEX.TXT','A fictional file index. Nothing is downloaded.')">View</a></li></ul>`}
+function guest(){return page('Guestbook',`<center><h1>[BOOK] WEB1996 GUESTBOOK</h1><p>Sign the book! Let us know you were here.</p></center><div id="entries">${guestbook.length?guestbook.map(g=>`<div class="sitebox"><b>${esc(g.name)}</b> wrote on ${esc(g.date)}:<br>${esc(g.msg)}</div>`).join(''):'<p>No signatures yet. Be the first!</p>'}</div><hr><h2>Add your signature</h2><form onsubmit="sign(event)"><div class="formline">Your name: <input id="gname" maxlength="25" required></div><div class="formline">Your homepage: <input id="ghome" placeholder="http://..." size="30"></div><div class="formline">Your message:<br><textarea id="gmsg" rows="4" cols="38" maxlength="180" required></textarea></div><button class="oldbutton">Sign Guestbook</button></form>`)}
+function sign(e){e.preventDefault();guestbook.unshift({name:$('gname').value,home:$('ghome').value,msg:$('gmsg').value,date:new Date().toLocaleDateString()});guestbook=guestbook.slice(0,30);try{localStorage.setItem('w96guest',JSON.stringify(guestbook));}catch(err){}loadPage('guest');}
+function help(){return page('Help & FAQ',`<h1>Help & Frequently Asked Questions</h1><h2>How do I visit a website?</h2><p>Type its address in the Location field and press Open, or click a blue underlined link.</p><h2>Why is the modem taking so long?</h2><p>Because it is 1996. Please be patient. The internet is not instant coffee.</p><h2>Are these real websites?</h2><p>No. WEB1996 is a fictional, self-contained internet simulator. The sites and chat participants are invented.</p><h2>Can I send real email?</h2><p>No. The mail and chat features are demonstrations only.</p>`)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadPage(id){if(!pages[id])return popup('404 — Not Found','The requested document could not be found on this server.');current=id;$('url').value=pages[id].url;$('page').innerHTML=pages[id].fn();$('status').textContent='Document: Done';document.title=pages[id].title+' — Netscape';}
+function go(id){if(id===current)return;history.push(current);future=[];loadPage(id)}
+function back(){if(history.length){future.push(current);loadPage(history.pop())}}
+function forward(){if(future.length){history.push(current);loadPage(future.pop())}}
+function addressGo(){let u=$('url').value.trim().toLowerCase();let id=Object.keys(pages).find(k=>pages[k].url.toLowerCase()===u)||Object.keys(pages).find(k=>u.includes(k+'.')||u.endsWith('/'+k))||({'www.web1996.net':'home','web1996.net':'home','altavista.com':'search','yahoo.com':'directory','ftp.web1996.net':'ftp'}[u.replace(/^https?:\/\//,'').replace(/\/$/,'')]);if(!u||u==='about:home')id='home';if(id)go(id);else popup('Netscape: Unable to locate server','The server does not have a DNS entry. Check the address or use the Web Directory.')}
+function connect(){if(connected){popup('Network status','Your modem is already connected.');return}let steps=['Initializing modem...','Dialing 555-0196...','Connecting at 14,400 baud...','Verifying username and password...','Connected to WEB1996 ISP!'];let i=0;$('status').textContent=steps[0];let t=setInterval(()=>{i++;$('status').textContent=steps[i];if(i===steps.length-1){clearInterval(t);connected=true;$('netstatus').textContent='Online · 14.4 kbps';popup('Connected!','You are now online.\\n\\n14,400 baud. Please do not pick up the telephone.') }},850)}
+function showBookmarks(){popup("What's New",'WEB1996 v1.0\\n\\nNew: Web Directory, IRC, FTP archive, guestbook, email and more.\\n\\nTip: Try the address bar!')}
+function popup(title,msg){let d=document.createElement('div');d.className='popup';d.innerHTML=`<div class="popbox"><div class="pophead">${esc(title)}</div><div class="popbody">${esc(msg).replace(/\n/g,'<br>')}<button class="oldbutton">OK</button></div></div>`;d.querySelector('button').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};document.body.appendChild(d)}
+function showBookmarks(){popup("What's New",'WEB1996 v2.0\\n\\nNew this week: Web Directory, IRC, FTP archive, guestbook, email and more.\\n\\nTip: Try the address bar!')}
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')addressGo()});
-document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft')back();if(e.altKey&&e.key==='ArrowRight')forward();if(e.ctrlKey&&e.key==='d'){e.preventDefault();addBook()}if(e.ctrlKey&&e.key==='u'){e.preventDefault();viewSource()}if(e.ctrlKey&&e.key==='l'){e.preventDefault();$('url').focus();$('url').select()}if(e.key==='Escape'){stop();closeMenu()}});
-let hits=Number(ls('w96hits',1995))+1;lsSet('w96hits',hits);
-function setHits(n){hits=n;const h=$('hits');if(h)h.textContent=String(n).padStart(6,'0')}
-// Real visitor counter (shared by everyone). Counts once per browser session; falls back to the local count if offline or blocked.
-(function(){const base='https://api.counterapi.dev/v1/justincheriyantiju-glitch-web1996/visits';let seen=false;try{seen=sessionStorage.getItem('w96seen')}catch(e){}
-const c=window.AbortController?new AbortController():null;if(c)setTimeout(()=>c.abort(),6000);
-fetch(base+(seen?'':'/up'),c?{signal:c.signal}:{}).then(r=>r.json()).then(d=>{if(d&&typeof d.count==='number'){setHits(d.count);try{sessionStorage.setItem('w96seen','1')}catch(e){}}}).catch(()=>{})})();
-buildMenu();tally=Object.assign({Size:0,Capability:0,Simplicity:0,Character:0},tally);
-const _r=render;render=function(id){_r(id);if(id==='cars')showVotes()};
-loadPage('home');dial();
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft')back();if(e.altKey&&e.key==='ArrowRight')forward();});
+// Shared global visitor counter. A new browser session increments the total once.
+// CountAPI is public: anyone who knows this key can read or increment it.
+const WEB1996_COUNTER_KEY='web1996_justin_cheriyan_tiju_global_visitors_2026';
+async function updateGlobalCounter(){
+  const hit=$('hits');
+  if(!hit)return;
+  hit.textContent='......';
+  let counted=false;
+  try{counted=sessionStorage.getItem('web1996_counted')==='yes';}catch(e){}
+  const endpoint='https://countapi.mileshilliard.com/api/v1/'+(counted?'get/':'hit/')+WEB1996_COUNTER_KEY;
+  try{
+    const response=await fetch(endpoint,{cache:'no-store'});
+    if(!response.ok)throw new Error('Counter service returned '+response.status);
+    const data=await response.json();
+    const total=Number(data.value);
+    if(!Number.isSafeInteger(total)||total<1)throw new Error('Invalid counter response');
+    hit.textContent=String(total).padStart(6,'0');
+    try{sessionStorage.setItem('web1996_counted','yes');}catch(e){}
+  }catch(error){
+    // Local fallback is shown if the visitor is offline or the counter service is unavailable.
+    let local=1;
+    try{local=Number(localStorage.getItem('w96_local_hits')||0)+1;localStorage.setItem('w96_local_hits',String(local));}catch(e){}
+    hit.textContent=String(local).padStart(6,'0')+'*';
+    console.warn('WEB1996 global visitor counter unavailable:',error);
+  }
+}
+loadPage('home');
+updateGlobalCounter();
 </script>
 </body>
 </html>
